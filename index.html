@@ -1003,12 +1003,24 @@ h4 .gt{display:inline-block;margin-left:6px;font-size:11px;color:#fff;background
 .lgm .lg-err{color:#D9455F;font-size:12.5px;min-height:1.2em;margin:0 0 6px;font-weight:700}
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.cmp button{border:0;border-radius:14px;padding:12px 8px;background:var(--sf);box-shadow:var(--sh);font:inherit;text-align:center}.cmp button b{display:block;font-size:15px;margin-bottom:4px}.cmp button small{display:block;font-size:12px;color:var(--sub);line-height:1.5}
 .adm h4{margin:14px 0 6px}.adm label{font-size:12.5px;font-weight:700;color:var(--sub)}.adm .row2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
-.adm .gl{font-size:12.5px}.adm .gl div{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;background:var(--sf);border-radius:10px;margin-bottom:6px;box-shadow:var(--sh)}.adm .gl em{font-style:normal;color:var(--sub)}
+.adm .gl{font-size:12.5px}.adm .gl div{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;background:var(--sf);border-radius:10px;margin-bottom:6px;box-shadow:var(--sh)}.adm .gl em{font-style:normal;color:var(--sub)}.adm .gl div button{flex:none;align-self:center}
+#tabs{grid-template-columns:repeat(6,1fr)!important}#tabs button span{font-size:11px}
+.soc-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 12px}.soc-tabs button{padding:9px 0;font-size:13.5px}
+.rk-seg{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;scrollbar-width:none}.rk-seg button{flex:none;padding:6px 12px;border-radius:99px;font-size:12.5px;background:var(--sf);box-shadow:var(--sh);border:0;font:inherit}.rk-seg button.on{background:#FFD86A;box-shadow:0 0 0 2px #5A3E2B}
+.rk{display:flex;align-items:center;gap:10px;background:var(--sf);background-image:var(--card);border-radius:14px;box-shadow:var(--sh);padding:9px 12px;margin-bottom:7px}
+.rk .no{width:26px;text-align:center;font-weight:900;font-size:16px;color:var(--sub)}.rk img{width:40px;height:40px;border-radius:10px;background:#fff}.rk div{flex:1;min-width:0}.rk div b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rk div small{font-size:11.5px;color:var(--sub)}.rk .v{font-weight:900;font-size:15px;text-align:right}.rk.me{box-shadow:var(--sh),inset 0 0 0 2.5px #FF7FA8}
+.rd-box{background:linear-gradient(180deg,#2A2560,#4B3A8C);color:#fff;border-radius:18px;padding:16px;text-align:center;box-shadow:var(--sh);margin-bottom:12px}.rd-box .boss{font-size:64px;line-height:1.1}.rd-box h3{margin:4px 0;color:#fff}.rd-box small{color:#E6DDFF}
+.rd-hp{height:18px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden;margin:10px 0 4px;position:relative}.rd-hp i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#FF5C8A,#FFB36B)}.rd-hp span{position:relative;font-size:11px;font-weight:800;line-height:18px}
+.rd-box .btns{margin-top:10px}
+.cl-head{display:flex;align-items:center;gap:10px;background:var(--sf);background-image:var(--card);box-shadow:var(--sh);border-radius:16px;padding:12px 14px;margin-bottom:10px}.cl-head .em{font-size:38px}.cl-head div{flex:1}.cl-head b{font-size:17px;display:block}.cl-head small{color:var(--sub);font-size:12px}
+.emj{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}.emj button{width:42px;height:42px;font-size:22px;border-radius:12px;border:0;background:var(--sf);box-shadow:var(--sh)}.emj button.on{box-shadow:0 0 0 2.5px #FF5C8A}
+.soc-in input{width:100%;box-sizing:border-box;border:2px solid var(--line,#E5D8C8);border-radius:12px;padding:11px 12px;font:inherit;font-size:16px;background:#fff;margin:4px 0 8px}
+.ok-chk{color:#2E9A63;font-weight:900}
 </style></head>
 <body><div id="app"><header id="top"></header><main id="scr" class="scr"></main><nav id="tabs" aria-label="메뉴"></nav><div id="modal"></div><div id="toast" role="status"></div></div>
 <script>{
 // ===== 정적 데이터 테이블 (클라·서버 공유, 모든 밸런스 수치는 여기) =====
-const DATA_VERSION = '2.0.0';
+const DATA_VERSION = '2.1.0';
 const CONFIG = {
   tick: 30, timeLimit: 90, rowX: [1500, 3500, 5500], spawnOffset: 5000, spawnOffset0: 3500, posPenalty: 10, laneAggro: 1200,
   gauge: { max: 1000, basic: 100, special: 150, hitMul: 600, perSec: 10 }, gaugeAlly: { basic: 45, special: 70, hitMul: 300, perSec: 5 }, ultPower: 1600, ultDur: 1300,
@@ -1174,6 +1186,7 @@ const ENEMIES = {
   e_crab: { name: '집게 꽃게', elem: 'petal', pos: 0, atype: 'p', range: 1.0, ms: 1.3, interval: 1.4, stats: { hp: 1250, patk: 70, matk: 0, pdef: 78, mdef: 45, cri: 35, criDmg: 0, atkSpd: 0, effHit: 0, effRes: 15 }, sp: 'es_turtle', look: { kind: 'crab', c: '#FF7A5C' } },
   b_robot: { name: '태엽 대장 로봇', elem: 'wind', pos: 0, atype: 'p', range: 1.2, ms: 1.1, interval: 1.35, boss: true, pattern: 1, stats: { hp: 10400, patk: 120, matk: 0, pdef: 82, mdef: 62, cri: 45, criDmg: 0, atkSpd: 0, effHit: 0, effRes: 40 }, sp: 'es_bmush', ult: 'eu_bmush', look: { kind: 'robot', c: '#6FD9A0', big: 1, crown: 1 } },
   b_octo: { name: '심해 문어왕', elem: 'star', pos: 1, atype: 'm', range: 3.5, ms: 1.0, interval: 1.3, boss: true, pattern: 1, stats: { hp: 11200, patk: 0, matk: 124, pdef: 70, mdef: 88, cri: 45, criDmg: 0, atkSpd: 0, effHit: 0, effRes: 45 }, sp: 'es_blamp', ult: 'eu_blamp', look: { kind: 'octo', c: '#C27BE8', big: 1, crown: 1 } },
+  b_kraken: { name: '거대 문어 크라켄', elem: 'star', pos: 0, atype: 'm', range: 3.5, ms: 0.6, interval: 1.5, boss: true, stats: { hp: 3000000, patk: 0, matk: 200, pdef: 85, mdef: 85, cri: 30, criDmg: 0, atkSpd: 0, effHit: 0, effRes: 50 }, sp: 'es_whale', ult: 'eu_whale', look: { kind: 'octo', c: '#FF6FA8', big: 1, crown: 1 } },
   b_whale: { name: '무지개 고래', elem: 'wave', pos: 0, atype: 'm', range: 3.5, ms: 0.6, interval: 1.6, boss: true, stats: { hp: 3000000, patk: 0, matk: 190, pdef: 80, mdef: 80, cri: 30, criDmg: 0, atkSpd: 0, effHit: 0, effRes: 50 }, sp: 'es_whale', ult: 'eu_whale', look: { kind: 'whale', c: '#6FC3F7', big: 1 } },
 };
 
@@ -1513,7 +1526,7 @@ function enemyLvMul(lv) { const n = lv - 1; return Math.round(1000 + n * CONFIG.
 function enemyInstance(w) {
   const d = ENEMIES[w.e]; const lm = enemyLvMul(w.lv); const s = {};
   const em = CONFIG.enemyMul; const mk = k => k === 'hp' ? em.hp : (k === 'patk' || k === 'matk') ? em.atk : em.def;
-  for (const k in d.stats) s[k] = ['hp', 'patk', 'matk', 'pdef', 'mdef'].includes(k) ? Math.floor(Math.floor(Math.floor(d.stats[k] * lm / 1000) * (d.boss && w.e === 'b_whale' ? 1000 : mk(k)) / 1000) * (d.boss && w.e !== 'b_whale' ? (k === 'hp' ? 480 : k === 'patk' || k === 'matk' ? 780 : 1000) : 1000) / 1000) : d.stats[k];
+  for (const k in d.stats) s[k] = ['hp', 'patk', 'matk', 'pdef', 'mdef'].includes(k) ? Math.floor(Math.floor(Math.floor(d.stats[k] * lm / 1000) * (d.boss && (w.e === 'b_whale' || w.e === 'b_kraken') ? 1000 : mk(k)) / 1000) * (d.boss && w.e !== 'b_whale' && w.e !== 'b_kraken' ? (k === 'hp' ? 480 : k === 'patk' || k === 'matk' ? 780 : 1000) : 1000) / 1000) : d.stats[k];
   const el = w.elem || d.elem; const look = el !== d.elem && !d.boss ? { ...d.look, c: ELEM_TINT[el] } : d.look;
   return { key: w.e, name: d.name, elem: el, atype: d.atype, range: d.range, ms: d.ms, interval: d.interval, level: w.lv, stats: s, row: w.row, slot: w.slot, sp: d.sp, ult: d.ult, skLv: { s: 1, u: 1 }, boss: !!d.boss, pattern: d.pattern || 0, look };
 }
@@ -2083,6 +2096,7 @@ function contentDef(mode, arg) {
   if (mode === 'tower') { const f = S.tower + 1; const fe = ELEM_ORDER[f % 5]; return { foe: fe, name: `무한 탑 ${f}층`, waves: mkWaves(['e_slime', 'e_mush', 'e_bee', 'e_ghost', 'e_turtle'], 2 + Math.round(f * 3.4), f % 5 === 0 ? [3, 4, 4] : [3, 4], fe), star: ['win'], form: 'tower', ch: 3, floor: f }; }
   if (mode === 'event') return evDef(+arg || 1);
   if (mode === 'pvp') { const o = readTeamCode(arg === 'mirror' ? myTeamCode() : S.pvpCode); if (!o) return null; return { name: `친선전 · ${o.name}`, waves: [o.team.map(t => ({ pre: t, elem: t.elem }))], star: ['win'], form: 'story', ch: 6, foe: o.team[0].elem, pvp: o }; }
+  if (mode === 'raid') return { name: '협동 레이드: 거대 문어 크라켄', waves: [[{ e: 'b_kraken', row: 0, slot: 1, lv: (SOC.raid && SOC.raid.lv) || 30 }]], star: [], form: 'boss', ch: 8, boss: true, foe: 'star' };
   if (mode === 'boss') return { name: '주간 보스: 무지개 고래', waves: [[{ e: 'b_whale', row: 0, slot: 1, lv: 20 }]], star: [], form: 'boss', ch: 2, boss: true, foe: 'wave' };
 }
 function bossGrade(dmg) { return dmg >= 400000 ? ['S', 120] : dmg >= 250000 ? ['A', 90] : dmg >= 150000 ? ['B', 60] : dmg >= 80000 ? ['C', 40] : ['D', 20]; }
@@ -2108,6 +2122,7 @@ function battleStart(mode, arg, form) {
     if (mode === 'gold' || mode === 'exp') { if (!isUnlocked('dungeon')) return err('잠겨 있어요.'); if ((S.day.dungeon[mode] || 0) >= CONFIG.dungeonDaily) return err('오늘 입장 횟수를 다 썼어요.'); if (mode === 'gold' && def.tier > gdMax() + 1) return err('이전 단계를 먼저 클리어하세요.'); }
     if (mode === 'trial') { if (!isUnlocked('trial')) return err('잠겨 있어요.'); if ((S.day.dungeon.trial || 0) >= CONFIG.trialDaily) return err('오늘 입장 횟수를 다 썼어요.'); }
     if (mode === 'tower' && !isUnlocked('tower')) return err('잠겨 있어요.');
+    if (mode === 'raid') { if (!CL.auth) return err('로그인해야 참여할 수 있어요.'); if (!SOC.raid || SOC.raid.cleared_at) return err('이번 주 레이드가 끝났어요.'); if ((S.day.raid || 0) >= 3) return err('오늘 레이드 도전 횟수를 다 썼어요.'); }
     if (mode === 'boss') { if (!isUnlocked('boss')) return err('잠겨 있어요.'); if (S.week.boss >= CONFIG.bossWeekly) return err('이번 주 도전 횟수를 다 썼어요.'); }
     S.forms[def.form] = form.slice();
     const seed = Math.floor(Math.random() * 2 ** 31);
@@ -2155,6 +2170,8 @@ function battleFinish(tid, cmds, clientHash, reqId) {
       if (r.win) { S.pvpWins = (S.pvpWins || 0) + 1; if (!S.day.pvp) { S.day.pvp = 1; add('gems', 50); } }
     } else if (tk.mode === 'tower') {
       if (r.win) { const f = tk.def.floor; S.tower = f; S.towerAll = Math.max(S.towerAll || 0, f); add('sig', f % 5 === 0 ? 10 : 3); add('gems', f % 5 === 0 ? 150 : 40); add('gold', 500 + f * 80); if (f % 5 === 0) add('ticket', 1); }
+    } else if (tk.mode === 'raid') {
+      S.day.raid = (S.day.raid || 0) + 1; mission('m_dungeon'); const [g, coins] = bossGrade(r.bossDmg); out.grade = g; out.raidDmg = r.bossDmg; add('bossCoin', Math.ceil(coins / 2)); add('gems', 30); add('sig', 6); S.raidQ = (S.raidQ || []).concat([{ id: tk.arg, dmg: r.bossDmg }]); setTimeout(() => raidFlush(), 100);
     } else if (tk.mode === 'boss') {
       S.week.boss++; mission('m_dungeon'); const [g, coins] = bossGrade(r.bossDmg); out.grade = g; S.week.bestBoss = Math.max(S.week.bestBoss, r.bossDmg); S.bestEver = Math.max(S.bestEver || 0, r.bossDmg); add('bossCoin', coins); add('sig', { S: 30, A: 24, B: 18, C: 12, D: 8 }[g]); add('gems', { S: 200, A: 150, B: 100, C: 60, D: 30 }[g]);
     }
@@ -2162,7 +2179,7 @@ function battleFinish(tid, cmds, clientHash, reqId) {
     if (r.win || tk.mode === 'boss') for (const id of tk.units) { const cur = S.day.battleAff[id] || 0; const g = Math.min(CONFIG.affinity.battle, CONFIG.affinity.battleMax - cur); if (g > 0) { S.day.battleAff[id] = cur + g; addAffExp(id, g); } }
     const gb = Math.max(0, ...tk.units.map(id => { const d = UNITS.find(u => u.id === id); return d.trait === 'coin' ? (d.goldBonus || 30) : 0; }));
     if (rw.gold && gb) { rw.gold = Math.floor(rw.gold * (100 + gb) / 100); out.coin = gb; }
-    if (r.win || tk.mode === 'boss') passXp(tk.mode === 'boss' ? 30 : tk.mode === 'pvp' ? 10 : 15);
+    if (r.win || tk.mode === 'boss' || tk.mode === 'raid') passXp(tk.mode === 'boss' ? 30 : tk.mode === 'pvp' ? 10 : 15);
     out.rewards = giveAll(rw, 'battle_' + tk.mode);
     return out;
   });
@@ -2350,12 +2367,12 @@ const ICON = {
   spark: '<path d="M12 3c.6 4.4 2.6 6.4 7 7-4.4.6-6.4 2.6-7 7-.6-4.4-2.6-6.4-7-7 4.4-.6 6.4-2.6 7-7z"/><path d="M19 16c.2 1.4.8 2 2 2.2-1.2.2-1.8.8-2 2.2-.2-1.4-.8-2-2-2.2 1.2-.2 1.8-.8 2-2.2z"/>',
   house: '<path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/>', list: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
   sword: '<path d="M14.5 3.5 20 3l-.5 5.5L9 19l-4-4z"/><path d="m6 13 5 5M4 20l2.5-2.5"/>', swap: '<path d="M4 8h14l-3-3M20 16H6l3 3"/>', gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.2 6.5l2.6 1.5M17.2 16l2.6 1.5M4.2 17.5l2.6-1.5M17.2 8l2.6-1.5"/>',
-  note: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/>', compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+  note: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/>', compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>', globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3.6 3.2 14.4 0 18M12 3c-3.2 3.6-3.2 14.4 0 18"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>', crown: '<path d="M3 8l4.5 4 4.5-7 4.5 7L21 8l-2 11H5z"/>',
   gift: '<rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-1.5-3.5-5.5-3.5-5-1 .3 1.3 2.6 1 5 1zm0 0c1.5-3.5 5.5-3.5 5-1-.3 1.3-2.6 1-5 1z"/>', back: '<path d="m15 5-7 7 7 7"/>', chev: '<path d="m9 5 7 7-7 7"/>',
 };
 const ic = (k, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
-const TABS = [['lobby', '홈', 'home', null], ['map', '모험', 'map', 'map'], ['units', '동료', 'users', 'units'], ['gacha', '모집', 'spark', 'gacha'], ['hideout', '아지트', 'house', 'hideout']];
+const TABS = [['lobby', '홈', 'home', null], ['map', '모험', 'map', 'map'], ['units', '동료', 'users', 'units'], ['gacha', '모집', 'spark', 'gacha'], ['hideout', '아지트', 'house', 'hideout'], ['social', '친구', 'globe', 'social']];
 let stack = [{ n: 'lobby', p: {} }];
 const cur = () => stack[stack.length - 1];
 let BV = null;
@@ -2401,6 +2418,7 @@ const RedDot = {
   gacha: () => isUnlocked('gacha') && !S.day.freeGacha,
   idle: () => idleMinutes() >= 60,
   disp: () => isUnlocked('dungeon') && dispReady() > 0,
+  social: () => !!CL.auth && ((SOC.club && SOC.myClub && !SOC.checked) || raidClaimable()),
   units: () => UNITS.some(u => !S.units[u.id] && have('shard_' + u.id) >= CONFIG.recruitNeed[u.rarity]) || Object.keys(S.units).some(unitDot),
   map: () => Array.from({ length: CONFIG.chapters }, (_, i) => i + 1).some(c => CONFIG.chestStars.some((n, i) => !S.chests[c + ':' + i] && chapterStars(c) >= n)),
 };
@@ -2493,7 +2511,7 @@ function titleScreen() {
   requestAnimationFrame(step);
   el.addEventListener('click', () => { SND.init(); SND.sfx('tap'); if (!el.classList.contains('ready')) { bar.style.width = '100%'; } el.classList.add('out'); setTimeout(() => el.remove(), 560); });
 }
-const DATA_VERSION_UI = '2.0.0';
+const DATA_VERSION_UI = '2.1.0';
 
 
 // ===== 2.6 튜토리얼 전투 =====
@@ -2961,6 +2979,7 @@ function addMail(id, title, body, rw) { if (S.mail.some(m => m.id === id) || S.m
 function ensureMail() {
   if (!S || !S.mail) return;
   S.mail = S.mail.filter(m => m.id !== 'w28');
+  addMail('v210', '🌐 2.1.0 친구 업데이트 선물', '하단 「친구」 탭이 열렸어요! 랭킹 · 레이드 · 동아리를 확인해 보세요.', { gems: 500, ticket: 2 });
   addMail('v200', '🌐 2.0.0 온라인 시작 기념 선물', '이제 계정으로 로그인하면 진행 상황이 서버에 저장돼요! 설정 › 계정에서 확인해 보세요.', { gems: 1000, ticket: 5 });
   addMail('v180', '🍭 1.8.0 새 모험 업데이트 선물', '7장 「사탕 공장」 · 8장 「무지개 심해」와 파견이 열렸어요! 동료 레벨 상한도 120으로 올랐어요.', { gems: 800, ticket: 3, exp_l: 30, stpot: 10 });
   addMail('v160', '🥤 1.6.0 행동력 업데이트 선물', '행동력 물약이 생겼어요! 상단 ⚡ 옆 + 버튼에서 사용할 수 있어요. 행동력 회복도 3분으로 빨라졌어요.', { stpot: 10 });
@@ -3110,9 +3129,17 @@ function lobbyLine(rep) { const bd = birthdayToday(); if (bd.includes(rep)) retu
 // ===================== 공지 · 업데이트 내역 =====================
 // 버전 규칙: 대규모 개편 = +1.0.0 · 새로운 요소 = +0.1.0 · 밸런스/편의성/버그 수정 = +0.0.1
 // 새 업데이트는 PATCH_NOTES 맨 앞에 추가하고 GAME_VERSION을 올린다. 과거 내역은 지우지 않는다.
-const GAME_VERSION = '2.0.0';
+const GAME_VERSION = '2.1.0';
 const VER_TYPE = { major: ['대규모 업데이트', '#FF5C8A'], launch: ['정식 출시', '#FF5C8A'], feature: ['새로운 요소', '#4AA0EE'], patch: ['밸런스 · 편의성', '#3FBF8A'], beta: ['출시 전 개발', '#9A7F66'] };
 const PATCH_NOTES = [
+  { v: '2.1.0', d: '2026.12.11', type: 'feature', title: '친구와 함께! 랭킹 · 레이드 · 동아리', sec: [
+    ['🌐 새 탭 「친구」 (하단 오른쪽)', ['로그인하면 열려요 · 랭킹 · 친구 · 레이드 · 동아리 4개 탭']],
+    ['🏆 랭킹', ['전투력(상위 5명 합) · 무한 탑(이번 달) · 주간 보스(이번 주) · 레이드 기여(이번 주)', '저장할 때 내 기록이 자동으로 올라가요']],
+    ['🤝 친구 · 친선전', ['가입한 친구 목록과 최근 접속 시간', '「대결」을 누르면 친구의 스토리 편성과 바로 친선전 (코드 복사 필요 없음)']],
+    ['🐙 협동 레이드 「거대 문어 크라켄」', ['매주 월요일 05:00 새 보스 · 모두가 준 피해를 합쳐 HP를 깎아요', '하루 3번 · 90초 동안 준 피해가 기록돼요 (1회 최대 500만)', '도전할 때마다 💎30 · 고래 코인 · 전용 강화석', '쓰러뜨리면 참여한 모두 💎300 · 🎫 모집권 1장 · 🔩 전용 강화석 30']],
+    ['🏫 동아리', ['동아리 만들기 · 가입(최대 20명) · 나가기', '매일 동아리 출석: 💎30 + 오늘 출석한 부원 1명당 💎10 (최대 +100)', '부원 목록 · 전투력 합계 · 이번 주 레이드 기여 · 동아리 순위']],
+    ['📮 전체 우편 · 공지 · 🎟 쿠폰', ['운영자가 모두에게 보내는 우편 · 공지가 생겼어요 (공지 › 이벤트 · 안내)', '설정 › 계정 › 「쿠폰 입력」 — 쿠폰마다 한 사람당 한 번']],
+  ] },
   { v: '2.0.0', d: '2026.12.11', type: 'major', title: '온라인 시작! 계정 · 서버 저장', sec: [
     ['🌐 계정', ['이메일과 비밀번호로 가입 · 로그인', '로그인하면 진행 상황이 서버에 자동 저장돼요 (저장 후 20초 안에 · 앱을 내릴 때 바로)', '폰을 바꾸거나 브라우저 데이터가 지워져도 같은 계정으로 로그인하면 이어서 할 수 있어요', '로그인 없이 「이 기기에서만 하기」도 그대로 가능']],
     ['☁️ 서버 저장 규칙', ['서버와 이 기기 중 더 최근 데이터를 자동으로 써요', '다른 데이터가 있는 기기에서 처음 로그인하면 어느 쪽을 쓸지 물어봐요', '설정 › 계정에서 「지금 저장」 · 「서버에서 불러오기」 · 로그아웃']],
@@ -3245,7 +3272,7 @@ SCREENS.notice = p => {
       ${L0.length > 1 ? L0.map(n => { const [vt, vc] = VER_TYPE[n.type]; return `<div class="pn-sub" style="--tc:${vc}"><b>${n.v}</b><span>${vt}</span><small>${n.d}</small><p>${esc(n.title)}</p></div>${secs(n)}`; }).join('') : secs(base)}</article>
     <div class="pn-nav"><button class="sub" data-a="noteGo" data-p="${i + 1}" ${i >= NOTE_GROUPS.length - 1 ? 'disabled' : ''}>‹ 이전 버전</button><span>${i + 1} / ${NOTE_GROUPS.length}</span><button class="sub" data-a="noteGo" data-p="${i - 1}" ${i <= 0 ? 'disabled' : ''}>다음 버전 ›</button></div>
     <p class="hint">버전 규칙 · 대규모 개편 +1 · 새로운 요소 +0.1 · 밸런스/편의성 +0.0.1 · 같은 0.1 단위는 한 장에 묶어서 보여 줘요</p>`
-    : EVENT_INFO.map(e => `<details class="notice" open><summary><b>${esc(e.t)}</b><small>${e.d}</small></summary><ul>${e.b.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>`).join('');
+    : serverNotices() + EVENT_INFO.map(e => `<details class="notice" open><summary><b>${esc(e.t)}</b><small>${e.d}</small></summary><ul>${e.b.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>`).join('');
   return `<h2 class="ttl">공지 <small>Ver ${GAME_VERSION}</small></h2><div class="tabs"><button class="${tab === 'up' ? 'on' : ''}" data-a="noteTab" data-p="up">업데이트 내역</button><button class="${tab === 'ev' ? 'on' : ''}" data-a="noteTab" data-p="ev">이벤트 · 안내</button></div>${body}`;
 };
 
@@ -3497,11 +3524,11 @@ SCREENS.result = p => {
   const whyN = { wipe: '아군 전멸', timeup: '시간 초과', clear: '' };
   const condN = { win: '승리', no_death: '아군 사망 0명', clear_within_60: '60초 안에 승리' };
   const nextSid = mode === 'story' ? nextStage(r.arg) : null;
-  return `<div class="rhead ${win || mode === 'boss' ? 'win' : 'lose'}"><h2>${mode === 'boss' ? `피해량 ${fmt(res.bossDmg)}` : win ? '승리!' : '패배…'}</h2>
-   ${mode === 'boss' ? `<div class="grade">${r.grade}</div>` : ''}
+  return `<div class="rhead ${win || (mode === 'boss' || mode === 'raid') ? 'win' : 'lose'}"><h2>${(mode === 'boss' || mode === 'raid') ? `피해량 ${fmt(res.bossDmg)}` : win ? '승리!' : '패배…'}</h2>
+   ${(mode === 'boss' || mode === 'raid') ? `<div class="grade">${r.grade}</div>${mode === 'raid' ? '<p class="hint">☁️ 레이드 보스에 피해를 기록했어요. 친구 › 레이드에서 확인!</p>' : ''}` : ''}
    ${r.def.star.length ? `<div class="bigstars">${res.stars.map((s, i) => `<span class="bs ${s ? 'on' : ''}" style="--i:${i}">${s ? '★' : '<i>★</i>'}</span>`).join('')}</div><ul class="conds">${r.def.star.map((c, i) => `<li class="${res.stars[i] ? 'got' : ''}">${condN[c]}</li>`).join('')}</ul>` : ''}
    <small>${(res.ticks / CONFIG.tick).toFixed(1)}초 ${whyN[res.why] || ''} · 서버 재시뮬레이션 검증 완료</small></div>
-   ${mvpLine(res, win || mode === 'boss')}
+   ${mvpLine(res, win || (mode === 'boss' || mode === 'raid'))}
    ${r.refund ? `<p class="hint">패배해서 행동력 ⚡${r.refund}을 돌려받았어요.</p>` : ''}
    ${r.rewards.length ? `<h4>보상${r.first ? ' (최초 클리어 포함)' : ''}</h4>${rwList(r.rewards)}` : ''}
    <h4>동료별 통계</h4><div class="stats">${res.allies.map(a => `<div class="srow">${img(a.key, 'xs')}<div><div class="sb d"><i style="width:${a.dealt / maxV * 100}%"></i><span>피해 ${fmt(a.dealt)}</span></div><div class="sb t"><i style="width:${a.taken / maxV * 100}%"></i><span>받은 피해 ${fmt(a.taken)}</span></div>${a.healed ? `<div class="sb h"><i style="width:${a.healed / maxV * 100}%"></i><span>회복 ${fmt(a.healed)}</span></div>` : ''}</div></div>`).join('')}</div>
@@ -4001,7 +4028,7 @@ async function cloudPush(force) {
   clearTimeout(CL.pushT); S.cloudUid = CL.auth.uid; const now = new Date().toISOString();
   await sbFetch('/rest/v1/saves', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify({ user_id: CL.auth.uid, data: cloudSnapshot(), version: GAME_VERSION, updated_at: now }) });
   const nk = (S.acc && S.acc.name) || ''; if (S._pn !== nk + '|' + CL.auth.uid) { await sbFetch('/rest/v1/profiles', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify({ id: CL.auth.uid, nickname: nk || '(이름 없음)' }) }).catch(() => { }); S._pn = nk + '|' + CL.auth.uid; }
-  CL.lastPush = Date.now(); CL.status = '저장됨 ' + new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }); try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) { } return true;
+  rankPush().catch(() => { }); CL.lastPush = Date.now(); CL.status = '저장됨 ' + new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }); try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) { } return true;
 }
 async function cloudFetch() { const j = await sbFetch(`/rest/v1/saves?select=data,updated_at,version&user_id=eq.${CL.auth.uid}`); return j && j[0] ? j[0] : null; }
 function cloudApply(data) { const keepAuthUid = CL.auth.uid; data.cloudUid = keepAuthUid; const raw = JSON.stringify(data); try { localStorage.setItem(SAVE_KEY, raw); } catch (e) { } load(raw); S.cloudUid = keepAuthUid; stack = [{ n: 'lobby', p: {} }]; closeModal(); render(); }
@@ -4020,7 +4047,7 @@ async function cloudSync(manual) {
 // --- 운영자 선물 ---
 function grantSafe(rw) { const o = {}; for (const k in rw || {}) { const n = Math.floor(+rw[k]); if (!(n > 0)) continue; const ok = ITEMS[k] || (k.startsWith('unit_') && UNITS.some(u => u.id === k.slice(5))) || (k.startsWith('shard_') && UNITS.some(u => u.id === k.slice(6))) || /^eq_(sword|armor|hat|ring|shoe|neck)_([1-9]|10)$/.test(k); if (ok) o[k] = Math.min(n, k === 'gold' ? 1e8 : 99999); } return o; }
 async function cloudGrants() {
-  if (!CL.auth || !S || S.cloudUid !== CL.auth.uid || Date.now() - CL.lastGrant < 30e3) return; CL.lastGrant = Date.now();
+  if (!CL.auth || !S || S.cloudUid !== CL.auth.uid || Date.now() - CL.lastGrant < 30e3) return; CL.lastGrant = Date.now(); bcFetch().catch(() => { }); raidFlush().catch(() => { }); if (!SOC.at) socLoad().catch(() => { });
   const list = await sbFetch('/rest/v1/grants?select=id&claimed_at=is.null&user_id=eq.' + CL.auth.uid); if (!list || !list.length) return;
   const got = await sbFetch('/rest/v1/rpc/claim_grants', { method: 'POST', body: '{}' }); if (!got || !got.length) return;
   for (const g of got) addMail('g' + g.id, '🎁 ' + String(g.title || '운영자 선물').slice(0, 40), String(g.memo || '운영자가 보낸 선물이에요!').slice(0, 200), grantSafe(g.reward));
@@ -4046,14 +4073,14 @@ setInterval(() => { if (CL.auth && !BV) cloudGrants().catch(() => { }); }, 60e3)
 function accountBox() {
   if (!CL.auth) return `<div class="acct"><b>☁️ 계정</b><small>로그인하지 않음 · 데이터가 이 기기에만 저장돼요</small><div class="btns"><button class="main" data-a="lgOpen">로그인 / 회원가입</button></div></div>`;
   const linked = S.cloudUid === CL.auth.uid;
-  return `<div class="acct"><b>☁️ ${esc(CL.auth.email || '계정')}</b><small>${linked ? (CL.status || '서버 저장 켜짐') : '아직 서버와 연결되지 않았어요'}</small><div class="btns"><button class="main" data-a="cloudNow">지금 저장</button><button class="sub" data-a="cloudPull">서버에서 불러오기</button><button class="sub" data-a="lgOut">로그아웃</button>${CL.admin ? '<button class="sub" data-a="go" data-p="admin">🛠 관리자</button>' : ''}</div></div>`;
+  return `<div class="acct"><b>☁️ ${esc(CL.auth.email || '계정')}</b><small>${linked ? (CL.status || '서버 저장 켜짐') : '아직 서버와 연결되지 않았어요'}</small><div class="btns"><button class="main" data-a="cloudNow">지금 저장</button><button class="sub" data-a="cloudPull">서버에서 불러오기</button><button class="sub" data-a="lgOut">로그아웃</button><button class="sub" data-a="cpOpen">🎟 쿠폰 입력</button>${CL.admin ? '<button class="sub" data-a="go" data-p="admin">🛠 관리자</button>' : ''}</div></div>`;
 }
 // --- 관리자 ---
 var ADM = { players: [], grants: [], loading: false };
 async function admLoad() { ADM.loading = true; try { ADM.players = await sbFetch('/rest/v1/profiles?select=id,nickname,created_at&order=created_at.desc&limit=200') || []; ADM.grants = await sbFetch('/rest/v1/grants?select=id,user_id,title,reward,claimed_at,created_at&order=created_at.desc&limit=30') || []; } catch (e) { toast('관리자 정보 오류: ' + e.message); } ADM.loading = false; if (cur().n === 'admin') render(); }
 SCREENS.admin = p => {
   if (!CL.admin) return `<h2 class="ttl">관리자</h2><p class="hint">관리자 계정으로 로그인해야 볼 수 있어요.</p>`;
-  if (!p.loaded) { p.loaded = 1; admLoad(); }
+  if (!p.loaded) { p.loaded = 1; admLoad(); adm2Load(); }
   const nm = id => { const q = ADM.players.find(x => x.id === id); return q ? q.nickname : id.slice(0, 8); };
   const rwTxt = r => Object.entries(r || {}).map(([k, n]) => { const i = itemInfo(k); return `${i.i}${i.n}×${n}`; }).join(' ');
   return `<div class="adm"><h2 class="ttl">관리자 · 선물 보내기</h2>
@@ -4064,7 +4091,7 @@ SCREENS.admin = p => {
     <label>메모 (받는 사람에게 보여요)</label><input id="agMemo" maxlength="200" placeholder="예: 입금 확인! 고마워">
     <div class="btns"><button class="sub" data-a="admRe">새로고침</button><button class="main" data-a="admSend">보내기</button></div>
     <h4>최근 보낸 선물</h4><div class="gl">${ADM.grants.map(g => `<div><span><b>${esc(nm(g.user_id))}</b> ${esc(g.title)}<br><em>${esc(rwTxt(g.reward))}</em></span><em>${g.claimed_at ? '받음' : '대기'}</em></div>`).join('') || '<p class="hint">아직 없어요.</p>'}</div>
-    <p class="hint">친구가 게임을 열면(또는 1분 안에) 우편함으로 들어가요. 이미 가진 동료는 조각 30개로 바뀌어요.</p></div>`;
+    <p class="hint">친구가 게임을 열면(또는 1분 안에) 우편함으로 들어가요. 이미 가진 동료는 조각 30개로 바뀌어요.</p>${adminExtra()}</div>`;
 };
 Object.assign(A, {
   lgOpen: () => loginModal(false),
@@ -4084,7 +4111,7 @@ Object.assign(A, {
   cloudPull: () => modal(`<h3>서버에서 불러오기</h3><p class="hint">서버에 저장된 데이터로 바꿔요. 이 기기에서 서버에 아직 안 올라간 진행은 사라져요.</p><div class="btns"><button class="sub" data-a="closeModal">취소</button><button class="main" data-a="cloudPullOk">불러오기</button></div>`),
   cloudPullOk: async () => { try { const row = await cloudFetch(); if (!row) return toast('서버에 저장된 데이터가 없어요.'); cloudApply(row.data); toast('☁️ 불러왔어요!'); } catch (e) { toast('☁️ ' + AUTH_ERR(e.message)); } },
   cfUse: async w => { const d = CL.conflict; CL.conflict = null; closeModal(); if (w === 'cloud') { cloudApply(d); toast('☁️ 서버 데이터를 불러왔어요.'); } else { try { await cloudPush(true); toast('☁️ 이 기기 데이터를 서버에 저장했어요.'); } catch (e) { toast('☁️ ' + AUTH_ERR(e.message)); } render(); } },
-  admRe: () => admLoad(),
+  admRe: () => { admLoad(); adm2Load(); },
   admSend: async () => {
     const to = $('#agTo').value; if (!to) return toast('받는 사람을 골라 주세요.');
     const rw = {}; const u = $('#agUnit').value; if (u) rw['unit_' + u] = 1; for (const [id, k] of [['agGem', 'gems'], ['agTk', 'ticket'], ['agGold', 'gold']]) { const n = Math.floor(+$('#' + id).value || 0); if (n > 0) rw[k] = n; }
@@ -4094,6 +4121,147 @@ Object.assign(A, {
     modal(`<h3>선물 보내기</h3><p class="hint"><b>${esc(who)}</b>에게 보낼까요?</p>${rwPreview(rw)}<div class="btns"><button class="sub" data-a="closeModal">취소</button><button class="main" data-a="admSendOk">보내기</button></div>`); window._agPending = { user_id: to, title, memo: memo || null, reward: rw };
   },
   admSendOk: async () => { const g = window._agPending; if (!g) return; closeModal(); try { await sbFetch('/rest/v1/grants', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(g) }); window._agPending = null; toast('🎁 보냈어요!'); admLoad(); } catch (e) { toast('보내기 실패: ' + e.message); } },
+});
+
+// ===== 2.1.0 친구 · 랭킹 · 레이드 · 동아리 · 쿠폰 · 전체 우편 =====
+var SOC = { tab: 'rank', rk: 'power', ranks: [], raid: null, hits: [], clubs: [], members: [], checks: [], club: null, myClub: null, checked: false, at: 0, loading: false, err: '' };
+const CLUB_EM = ['🏫', '⚽', '🎸', '📚', '🎮', '🍳', '🎨', '🔬', '🏀', '🎬'];
+function teamPower() { return Object.keys(S.units).map(id => unitPower(id)).sort((a, b) => b - a).slice(0, 5).reduce((a, b) => a + b, 0); }
+async function rankPush() {
+  if (!CL.auth || !S || S.cloudUid !== CL.auth.uid) return;
+  const hasTeam = (S.forms.story || []).some(id => id && S.units[id]);
+  await sbFetch('/rest/v1/ranks', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify({ user_id: CL.auth.uid, nickname: nick(), title: titleName(), rep: S.rep, power: teamPower(), lv: S.acc.lv, tower: S.tower || 0, tower_season: monthKey(), boss: S.week.bestBoss || 0, boss_week: weekIndex(), team: hasTeam ? myTeamCode() : null, updated_at: new Date().toISOString() }) });
+}
+async function raidFlush() {
+  if (!CL.auth || !S.raidQ || !S.raidQ.length) return;
+  while (S.raidQ.length) {
+    const q = S.raidQ[0];
+    try { const r = await sbFetch('/rest/v1/rpc/raid_hit', { method: 'POST', body: JSON.stringify({ p_raid: +q.id, p_dmg: Math.floor(q.dmg) }) }); SOC.raid = r; S.raidQ.shift(); save(); if (r && r.cleared_at) toast('🐙 크라켄을 쓰러뜨렸어요! 친구 › 레이드에서 보상을 받으세요.'); }
+    catch (e) { if (/fetch|network|load failed/i.test(e.message)) break; toast('레이드 기록: ' + e.message); S.raidQ.shift(); save(); }
+  }
+  SOC.at = 0;
+}
+function raidClaimable() { return !!(SOC.raid && SOC.raid.cleared_at && CL.auth && SOC.hits.some(h => h.user_id === CL.auth.uid) && !(S.raidGot || {})[SOC.raid.id]); }
+async function socLoad(force) {
+  if (!CL.auth || SOC.loading || (!force && Date.now() - (SOC.last || 0) < 20e3)) return; SOC.loading = true; SOC.err = ''; SOC.last = Date.now();
+  try {
+    raidFlush().catch(() => { });
+    const [ranks, raid, clubs, members, checks] = await Promise.all([
+      sbFetch('/rest/v1/ranks?select=*&order=power.desc&limit=200'),
+      sbFetch('/rest/v1/rpc/raid_current', { method: 'POST', body: '{}' }),
+      sbFetch('/rest/v1/clubs?select=*&order=created_at.asc&limit=100'),
+      sbFetch('/rest/v1/club_members?select=*&limit=1000'),
+      sbFetch('/rest/v1/club_checkins?select=user_id,club_id&day=eq.' + dayIndex()),
+    ]);
+    SOC.ranks = ranks || []; SOC.raid = raid; SOC.clubs = clubs || []; SOC.members = members || []; SOC.checks = checks || [];
+    SOC.hits = raid && raid.id ? (await sbFetch('/rest/v1/raid_hits?select=user_id,dmg&raid_id=eq.' + raid.id + '&limit=5000')) || [] : [];
+    const me = SOC.members.find(m => m.user_id === CL.auth.uid); SOC.myClub = me ? me.club_id : null; SOC.club = SOC.clubs.find(c => c.id === SOC.myClub) || null; SOC.checked = SOC.checks.some(c => c.user_id === CL.auth.uid);
+    SOC.at = Date.now();
+  } catch (e) { SOC.err = AUTH_ERR(e.message); }
+  SOC.loading = false; if (cur().n === 'social') render(); else if (cur().n === 'lobby') topbar();
+}
+const agoTxt = t => { const m = Math.floor((Date.now() - new Date(t).getTime()) / 60e3); return m < 2 ? '방금 전' : m < 60 ? m + '분 전' : m < 1440 ? Math.floor(m / 60) + '시간 전' : Math.floor(m / 1440) + '일 전'; };
+const rkName = id => { const r = SOC.ranks.find(x => x.user_id === id); return r ? r.nickname : '친구'; };
+const rkImg = r => r && r.rep && U(r.rep) ? `<img src="${portrait(r.rep)}" alt="">` : '<img alt="">';
+function raidSum() { const m = {}; for (const h of SOC.hits) m[h.user_id] = (m[h.user_id] || 0) + (+h.dmg); return m; }
+function clubOf(uid) { const m = SOC.members.find(x => x.user_id === uid); return m ? SOC.clubs.find(c => c.id === m.club_id) : null; }
+SCREENS.social = p => {
+  if (!CL.auth) return `<h2 class="ttl">친구</h2><div class="acct"><b>🌐 로그인이 필요해요</b><small>랭킹 · 친선전 · 협동 레이드 · 동아리는 로그인하면 열려요.</small><div class="btns"><button class="main" data-a="lgOpen">로그인 / 회원가입</button></div></div>`;
+  socLoad(); const tab = SOC.tab;
+  const tabs = `<div class="soc-tabs">${[['rank', '🏆 랭킹'], ['friends', '🤝 친구'], ['raid', '🐙 레이드'], ['club', '🏫 동아리']].map(([k, l]) => `<button class="${tab === k ? 'main' : 'sub'}" data-a="socTab" data-p="${k}">${l}</button>`).join('')}</div>`;
+  if (!SOC.at) return `<div class="ttlrow"><h2 class="ttl">친구</h2></div>${tabs}<p class="hint">${SOC.err ? '⚠ ' + esc(SOC.err) + ' <button class="mini" data-a="socRe">다시 시도</button>' : '불러오는 중…'}</p>`;
+  let body = '';
+  if (tab === 'rank') {
+    const K = { power: ['전투력', r => +r.power, v => fmtK(v)], tower: ['무한 탑', r => r.tower_season === monthKey() ? r.tower : 0, v => v + '층'], boss: ['주간 보스', r => r.boss_week === weekIndex() ? +r.boss : 0, v => fmtK(v)], raid: ['레이드 기여', null, v => fmtK(v)] };
+    const sum = raidSum(); const k = SOC.rk; const f = k === 'raid' ? (r => sum[r.user_id] || 0) : K[k][1];
+    const list = SOC.ranks.map(r => ({ r, v: f(r) })).filter(x => x.v > 0 || k === 'power').sort((a, b) => b.v - a.v);
+    body = `<div class="rk-seg">${Object.entries(K).map(([kk, [l]]) => `<button class="${k === kk ? 'on' : ''}" data-a="rkSeg" data-p="${kk}">${l}</button>`).join('')}</div>` +
+      (list.map((x, i) => `<div class="rk ${x.r.user_id === CL.auth.uid ? 'me' : ''}"><span class="no">${['🥇', '🥈', '🥉'][i] || i + 1}</span>${rkImg(x.r)}<div><b>${esc(x.r.nickname || '이름 없음')}</b><small>${esc(x.r.title || '')} · Lv.${x.r.lv}${clubOf(x.r.user_id) ? ' · ' + esc(clubOf(x.r.user_id).emblem + clubOf(x.r.user_id).name) : ''}</small></div><span class="v">${K[k][2](x.v)}</span></div>`).join('') || '<p class="hint">아직 기록이 없어요.</p>') +
+      `<p class="hint">내 기록은 저장할 때 자동으로 올라가요. 무한 탑은 이번 달, 주간 보스 · 레이드는 이번 주 기록이에요.</p>`;
+  } else if (tab === 'friends') {
+    const list = SOC.ranks.filter(r => r.user_id !== CL.auth.uid).sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at));
+    body = (list.map(r => `<div class="rk">${rkImg(r)}<div><b>${esc(r.nickname || '이름 없음')}</b><small>Lv.${r.lv} · 전투력 ${fmtK(+r.power)} · ${agoTxt(r.updated_at)}${clubOf(r.user_id) ? ' · ' + esc(clubOf(r.user_id).name) : ''}</small></div>${r.team ? `<button class="mini" data-a="socPvp" data-p="${r.user_id}">대결</button>` : '<small>편성 없음</small>'}</div>`).join('') || '<p class="hint">아직 가입한 친구가 없어요. 게임 링크를 보내 보세요!</p>') +
+      `<p class="hint">「대결」은 친구의 스토리 편성과 붙는 친선전이에요. 매일 첫 승리 💎50.</p>`;
+  } else if (tab === 'raid') {
+    const R = SOC.raid; const sum = raidSum(); const mine = sum[CL.auth.uid] || 0; const left = 3 - (S.day.raid || 0);
+    if (!R) body = '<p class="hint">레이드 정보를 못 불러왔어요.</p>';
+    else {
+      const pct = R.hp / R.hp_max * 100; const top = Object.entries(sum).sort((a, b) => b[1] - a[1]);
+      const clubSum = {}; for (const [u, v] of top) { const c = clubOf(u); if (c) clubSum[c.id] = (clubSum[c.id] || 0) + v; }
+      body = `<div class="rd-box"><div class="boss">🐙</div><h3>거대 문어 크라켄</h3><small>Lv.${R.lv} · 이번 주 협동 레이드 · 월요일 05:00 교체</small>
+        <div class="rd-hp"><i style="width:${pct}%"></i><span>${fmt(R.hp)} / ${fmt(R.hp_max)}</span></div>
+        <small>${R.cleared_at ? '🎉 토벌 완료!' : `내 기여 ${fmt(mine)} · 오늘 남은 도전 ${left}/3`}${(S.raidQ || []).length ? ' · 기록 대기 중' : ''}</small>
+        <div class="btns">${R.cleared_at ? (raidClaimable() ? '<button class="main" data-a="raidClaim">토벌 보상 받기</button>' : `<button class="sub" disabled>${(S.raidGot || {})[R.id] ? '보상 받음' : '참여하지 않았어요'}</button>`) : `<button class="main" data-a="raidGo" ${left > 0 ? '' : 'disabled'}>도전하기</button>`}</div></div>
+        <h4>기여 순위</h4>${top.map(([u, v], i) => `<div class="rk ${u === CL.auth.uid ? 'me' : ''}"><span class="no">${['🥇', '🥈', '🥉'][i] || i + 1}</span>${rkImg(SOC.ranks.find(x => x.user_id === u))}<div><b>${esc(rkName(u))}</b><small>${clubOf(u) ? esc(clubOf(u).emblem + ' ' + clubOf(u).name) : '동아리 없음'}</small></div><span class="v">${fmtK(v)}</span></div>`).join('') || '<p class="hint">아직 아무도 도전하지 않았어요. 첫 타를 날려 보세요!</p>'}
+        ${Object.keys(clubSum).length ? `<h4>동아리 기여</h4>${Object.entries(clubSum).sort((a, b) => b[1] - a[1]).map(([cid, v], i) => { const c = SOC.clubs.find(x => x.id === +cid); return `<div class="rk"><span class="no">${i + 1}</span><div><b>${esc(c.emblem + ' ' + c.name)}</b></div><span class="v">${fmtK(v)}</span></div>`; }).join('')}` : ''}
+        <p class="hint">90초 동안 준 피해가 기록돼요 (1회 최대 500만). 도전마다 💎30 · 고래 코인 · 전용 강화석. 토벌하면 참여한 모두 💎300 · 🎫1 · 🔩30.</p>`;
+    }
+  } else {
+    const cnt = id => SOC.members.filter(m => m.club_id === id).length;
+    const cpow = id => SOC.members.filter(m => m.club_id === id).reduce((a, m) => a + (+((SOC.ranks.find(r => r.user_id === m.user_id) || {}).power || 0)), 0);
+    if (SOC.club) {
+      const C = SOC.club; const mem = SOC.members.filter(m => m.club_id === C.id); const chk = new Set(SOC.checks.filter(c => c.club_id === C.id).map(c => c.user_id));
+      body = `<div class="cl-head"><span class="em">${esc(C.emblem)}</span><div><b>${esc(C.name)}</b><small>부원 ${mem.length}/20 · 전투력 합 ${fmtK(cpow(C.id))} · 오늘 출석 ${chk.size}명</small>${C.intro ? `<small>${esc(C.intro)}</small>` : ''}</div></div>
+        <div class="btns"><button class="main" data-a="clubCheck" ${SOC.checked ? 'disabled' : ''}>${SOC.checked ? '오늘 출석 완료 ✓' : `동아리 출석 (💎${30 + Math.min(10, chk.size + 1) * 10})`}</button></div>
+        <h4>부원</h4>${mem.map(m => { const r = SOC.ranks.find(x => x.user_id === m.user_id); return `<div class="rk ${m.user_id === CL.auth.uid ? 'me' : ''}">${rkImg(r)}<div><b>${esc(rkName(m.user_id))}${C.leader === m.user_id ? ' 👑' : ''}</b><small>전투력 ${fmtK(+(r && r.power) || 0)}${r ? ' · ' + agoTxt(r.updated_at) : ''}</small></div>${chk.has(m.user_id) ? '<span class="ok-chk">출석 ✓</span>' : ''}</div>`; }).join('')}
+        <h4>동아리 순위</h4>${SOC.clubs.map(c => ({ c, v: cpow(c.id) })).sort((a, b) => b.v - a.v).map((x, i) => `<div class="rk ${x.c.id === C.id ? 'me' : ''}"><span class="no">${i + 1}</span><div><b>${esc(x.c.emblem + ' ' + x.c.name)}</b><small>부원 ${cnt(x.c.id)}명</small></div><span class="v">${fmtK(x.v)}</span></div>`).join('')}
+        <div class="btns"><button class="sub danger" data-a="clubLeave">동아리 나가기</button></div>
+        <p class="hint">출석 보상은 💎30 + 오늘 출석한 부원 1명당 💎10 (최대 +100). 부원이 먼저 출석할수록 늦게 온 사람이 더 받아요!</p>`;
+    } else {
+      body = `<div class="acct"><b>🏫 동아리에 들어가 보세요</b><small>매일 동아리 출석 보상 · 동아리 순위 · 레이드 기여를 함께 모아요.</small><div class="btns"><button class="main" data-a="clubNew">동아리 만들기</button></div></div>
+        <h4>동아리 목록</h4>${SOC.clubs.map(c => `<div class="rk"><span class="no">${esc(c.emblem)}</span><div><b>${esc(c.name)}</b><small>부원 ${cnt(c.id)}/20 · 전투력 ${fmtK(cpow(c.id))}${c.intro ? ' · ' + esc(c.intro) : ''}</small></div><button class="mini" data-a="clubJoin" data-p="${c.id}" ${cnt(c.id) >= 20 ? 'disabled' : ''}>가입</button></div>`).join('') || '<p class="hint">아직 동아리가 없어요. 첫 동아리를 만들어 보세요!</p>'}`;
+    }
+  }
+  return `<div class="ttlrow"><h2 class="ttl">친구</h2><button class="mini ghost" data-a="socRe">새로고침</button></div>${tabs}${SOC.err ? `<p class="hint">⚠ ${esc(SOC.err)}</p>` : ''}${body}`;
+};
+// --- 전체 우편 · 공지 ---
+var BC = { at: 0, notes: [] };
+async function bcFetch() {
+  if (!CL.auth || Date.now() - BC.at < 60e3) return; BC.at = Date.now();
+  const list = await sbFetch('/rest/v1/broadcasts?select=*&order=id.desc&limit=50'); const now = Date.now(); let n = 0;
+  BC.notes = (list || []).filter(b => b.kind === 'notice' && (!b.expires_at || new Date(b.expires_at).getTime() > now));
+  for (const b of (list || []).slice().reverse()) { if (b.kind !== 'mail' || (b.expires_at && new Date(b.expires_at).getTime() < now)) continue; const id = 'b' + b.id; if (S.mailSeen[id]) continue; addMail(id, '📢 ' + String(b.title).slice(0, 40), String(b.body || '모두에게 보내는 선물이에요!').slice(0, 300), grantSafe(b.reward)); n++; }
+  if (n) { save(); toast(`📢 전체 우편 ${n}개가 도착했어요!`); if (['lobby', 'mail'].includes(cur().n)) render(); }
+}
+function serverNotices() { return BC.notes.map(b => `<details class="notice" open><summary><b>📢 ${esc(b.title)}</b><small>${new Date(b.created_at).toLocaleDateString('ko-KR')}</small></summary><p style="white-space:pre-wrap;margin:6px 4px">${esc(b.body || '')}</p></details>`).join(''); }
+// --- 관리자 확장 ---
+var ADM2 = { coupons: [], bcs: [] };
+async function adm2Load() { try { ADM2.coupons = await sbFetch('/rest/v1/coupons?select=*&order=created_at.desc&limit=30') || []; ADM2.bcs = await sbFetch('/rest/v1/broadcasts?select=*&order=id.desc&limit=20') || []; } catch (e) { toast('관리자 정보 오류: ' + e.message); } if (cur().n === 'admin') render(); }
+function admReward(pre) { const rw = {}; const u = $('#' + pre + 'Unit') && $('#' + pre + 'Unit').value; if (u) rw['unit_' + u] = 1; for (const [id, k] of [['Gem', 'gems'], ['Tk', 'ticket'], ['Gold', 'gold'], ['St', 'stpot']]) { const el = $('#' + pre + id); const n = el ? Math.floor(+el.value || 0) : 0; if (n > 0) rw[k] = n; } return rw; }
+const admRwInputs = pre => `<label>동료 (선택)</label><select id="${pre}Unit"><option value="">(없음)</option>${UNITS.map(u => `<option value="${u.id}">★${u.rarity} ${esc(u.name)}</option>`).join('')}</select><div class="row2"><div><label>💎 보석</label><input id="${pre}Gem" type="number" inputmode="numeric" min="0" value="0"></div><div><label>🎫 모집권</label><input id="${pre}Tk" type="number" inputmode="numeric" min="0" value="0"></div><div><label>🪙 골드</label><input id="${pre}Gold" type="number" inputmode="numeric" min="0" value="0"></div></div>`;
+function adminExtra() {
+  const rwTxt = r => Object.entries(r || {}).map(([k, n]) => { const i = itemInfo(k); return `${i.i}${i.n}×${n}`; }).join(' ') || '보상 없음';
+  return `<h2 class="ttl" style="margin-top:22px">📢 전체 우편 · 공지</h2>
+    <label>종류</label><select id="bcKind"><option value="mail">전체 우편 (보상 가능)</option><option value="notice">공지 (공지 › 이벤트 · 안내)</option></select>
+    <label>제목</label><input id="bcTitle" maxlength="40" placeholder="예: 주말 이벤트 선물">
+    <label>내용</label><textarea id="bcBody" rows="3" maxlength="300" placeholder="모두에게 보여요"></textarea>
+    ${admRwInputs('bc')}<label>며칠 동안 (0 = 계속)</label><input id="bcDays" type="number" inputmode="numeric" min="0" value="7">
+    <div class="btns"><button class="main" data-a="bcSend">모두에게 보내기</button></div>
+    <div class="gl">${ADM2.bcs.map(b => `<div><span><b>${b.kind === 'notice' ? '공지' : '우편'}</b> ${esc(b.title)}<br><em>${esc(rwTxt(b.reward))}</em></span><button class="mini ghost" data-a="bcDel" data-p="${b.id}">삭제</button></div>`).join('')}</div>
+    <h2 class="ttl" style="margin-top:22px">🎟 쿠폰 만들기</h2>
+    <label>쿠폰 코드 (영문 · 숫자)</label><input id="cpCode" maxlength="20" placeholder="예: TAEMIN2027" autocapitalize="characters">
+    ${admRwInputs('cp')}<div class="row2"><div><label>선착순 (0 = 무제한)</label><input id="cpMax" type="number" inputmode="numeric" min="0" value="0"></div><div><label>며칠 동안 (0 = 계속)</label><input id="cpDays" type="number" inputmode="numeric" min="0" value="7"></div><div></div></div>
+    <div class="btns"><button class="main" data-a="cpMake">쿠폰 만들기</button></div>
+    <div class="gl">${ADM2.coupons.map(c => `<div><span><b>${esc(c.code)}</b> ${c.used}${c.max_uses ? '/' + c.max_uses : ''}명 사용<br><em>${esc(rwTxt(c.reward))}${c.expires_at ? ' · ~' + new Date(c.expires_at).toLocaleDateString('ko-KR') : ''}</em></span><button class="mini ghost" data-a="cpDel" data-p="${esc(c.code)}">삭제</button></div>`).join('') || '<p class="hint">아직 없어요.</p>'}</div>`;
+}
+Object.assign(A, {
+  socTab: t => { SOC.tab = t; render(); }, rkSeg: k => { SOC.rk = k; render(); }, socRe: () => { SOC.last = 0; socLoad(true); render(); },
+  socPvp: uid => { const r = SOC.ranks.find(x => x.user_id === uid); if (!r || !readTeamCode(r.team)) return toast('친구 편성을 읽을 수 없어요.'); S.pvpCode = r.team; save(); go('form', { mode: 'pvp', arg: 'code' }); },
+  raidGo: () => { if (!SOC.raid) return; go('form', { mode: 'raid', arg: String(SOC.raid.id) }); },
+  raidClaim: () => { if (!raidClaimable()) return toast('받을 보상이 없어요.'); S.raidGot = S.raidGot || {}; S.raidGot[SOC.raid.id] = 1; const rw = giveAll({ gems: 300, ticket: 1, sig: 30 }, 'raid_clear'); save(); cloudPush().catch(() => { }); modal(`<h3>🐙 크라켄 토벌 보상</h3>${rwList(rw)}<div class="btns"><button class="main" data-a="closeModal">확인</button></div>`); render(); },
+  clubNew: () => { window._em = '🏫'; modal(`<div class="soc-in"><h3>동아리 만들기</h3><label>이름 (2~12자)</label><input id="clName" maxlength="12" placeholder="예: 충렬고 축구부"><label>엠블럼</label><div class="emj">${CLUB_EM.map(e => `<button class="${e === '🏫' ? 'on' : ''}" data-a="clEm" data-p="${e}">${e}</button>`).join('')}</div><label>한 줄 소개 (선택)</label><input id="clIntro" maxlength="60" placeholder="예: 매일 출석해요!"><div class="btns"><button class="sub" data-a="closeModal">취소</button><button class="main" data-a="clubMake">만들기</button></div></div>`); },
+  clEm: e => { window._em = e; document.querySelectorAll('.emj button').forEach(b => b.classList.toggle('on', b.dataset.p === e)); },
+  clubMake: async () => { const name = ($('#clName').value || '').trim(), intro = ($('#clIntro').value || '').trim(); if (name.length < 2) return toast('이름은 2자 이상이에요.'); try { const r = await sbFetch('/rest/v1/clubs', { method: 'POST', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ name, emblem: window._em || '🏫', intro: intro || null, leader: CL.auth.uid }) }); const c = Array.isArray(r) ? r[0] : r; await sbFetch('/rest/v1/rpc/club_join', { method: 'POST', body: JSON.stringify({ p_club: c.id }) }); closeModal(); toast('🏫 동아리를 만들었어요!'); SOC.at = 0; socLoad(true); } catch (e) { toast(/duplicate|unique/i.test(e.message) ? '이미 있는 이름이에요.' : '만들기 실패: ' + e.message); } },
+  clubJoin: async id => { try { await sbFetch('/rest/v1/rpc/club_join', { method: 'POST', body: JSON.stringify({ p_club: +id }) }); toast('🏫 가입했어요!'); SOC.at = 0; socLoad(true); } catch (e) { toast(e.message); } },
+  clubLeave: () => modal(`<h3>동아리 나가기</h3><p class="hint">정말 나갈까요? 언제든 다시 가입할 수 있어요.</p><div class="btns"><button class="sub" data-a="closeModal">취소</button><button class="main" data-a="clubLeaveOk">나가기</button></div>`),
+  clubLeaveOk: async () => { closeModal(); try { await sbFetch('/rest/v1/club_members?user_id=eq.' + CL.auth.uid, { method: 'DELETE', headers: { Prefer: 'return=minimal' } }); toast('동아리에서 나왔어요.'); SOC.at = 0; socLoad(true); } catch (e) { toast(e.message); } },
+  clubCheck: async () => { try { const n = await sbFetch('/rest/v1/rpc/club_checkin', { method: 'POST', body: '{}' }); const rw = giveAll({ gems: 30 + Math.min(10, +n || 1) * 10 }, 'club_checkin'); save(); SOC.checked = true; modal(`<h3>🏫 동아리 출석!</h3><p class="hint">오늘 ${n}번째로 출석했어요.</p>${rwList(rw)}<div class="btns"><button class="main" data-a="closeModal">확인</button></div>`); SOC.at = 0; socLoad(true); } catch (e) { toast(e.message); if (/이미/.test(e.message)) { SOC.checked = true; render(); } } },
+  cpOpen: () => modal(`<div class="soc-in"><h3>🎟 쿠폰 입력</h3><input id="cpIn" maxlength="20" placeholder="쿠폰 코드" autocapitalize="characters" autocomplete="off"><div class="btns"><button class="sub" data-a="closeModal">취소</button><button class="main" data-a="cpUse">사용하기</button></div></div>`),
+  cpUse: async () => { const code = ($('#cpIn').value || '').trim().toUpperCase(); if (!code) return toast('쿠폰 코드를 입력하세요.'); if (!CL.auth) return toast('로그인해야 쓸 수 있어요.'); try { const rw0 = await sbFetch('/rest/v1/rpc/redeem_coupon', { method: 'POST', body: JSON.stringify({ p_code: code }) }); const rw = giveAll(grantSafe(rw0), 'coupon_' + code); save(); cloudPush().catch(() => { }); modal(`<h3>🎟 쿠폰 사용 완료</h3>${rwList(rw)}<div class="btns"><button class="main" data-a="closeModal">확인</button></div>`); render(); } catch (e) { toast('🎟 ' + e.message); } },
+  bcSend: async () => { const title = ($('#bcTitle').value || '').trim(); if (!title) return toast('제목을 입력하세요.'); const kind = $('#bcKind').value; const days = Math.floor(+$('#bcDays').value || 0); const body = { kind, title, body: ($('#bcBody').value || '').trim() || null, reward: kind === 'mail' ? admReward('bc') : {}, expires_at: days > 0 ? new Date(Date.now() + days * 864e5).toISOString() : null }; try { await sbFetch('/rest/v1/broadcasts', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(body) }); toast('📢 모두에게 보냈어요!'); BC.at = 0; adm2Load(); } catch (e) { toast('보내기 실패: ' + e.message); } },
+  bcDel: async id => { try { await sbFetch('/rest/v1/broadcasts?id=eq.' + (+id), { method: 'DELETE', headers: { Prefer: 'return=minimal' } }); adm2Load(); } catch (e) { toast(e.message); } },
+  cpMake: async () => { const code = ($('#cpCode').value || '').trim().toUpperCase(); if (!/^[A-Z0-9_-]{3,20}$/.test(code)) return toast('코드는 영문 · 숫자 3~20자예요.'); const reward = admReward('cp'); if (!Object.keys(reward).length) return toast('보상을 넣어 주세요.'); const mx = Math.floor(+$('#cpMax').value || 0), days = Math.floor(+$('#cpDays').value || 0); try { await sbFetch('/rest/v1/coupons', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ code, reward, max_uses: mx > 0 ? mx : null, expires_at: days > 0 ? new Date(Date.now() + days * 864e5).toISOString() : null }) }); toast(`🎟 쿠폰 ${code} 을(를) 만들었어요!`); adm2Load(); } catch (e) { toast(/duplicate|unique/i.test(e.message) ? '이미 있는 코드예요.' : '만들기 실패: ' + e.message); } },
+  cpDel: async code => { try { await sbFetch('/rest/v1/coupons?code=eq.' + encodeURIComponent(code), { method: 'DELETE', headers: { Prefer: 'return=minimal' } }); adm2Load(); } catch (e) { toast(e.message); } },
 });
 document.addEventListener('click', e => { if (performance.now() - DRAG.justEnded < 350) return; const el = e.target.closest('[data-a]'); if (!el || el.disabled) return; if (el.dataset.a !== 'ult') SND.sfx('tap'); const f = A[el.dataset.a]; if (f) f(el.dataset.p, el, e); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('#modal').classList.contains('on')) { if ($('#modal .stpm')) return; if (BV && BV.paused) A.bResume(); else closeModal(); } else back(); } });
@@ -4722,12 +4890,12 @@ function drawField(b, dt) {
   if (b.paused) { ctx.fillStyle = 'rgba(14,10,30,.45)'; ctx.fillRect(0, 0, W, H); }
 }
 function drawEndBanner(b) {
-  if (!b.sim.over) return; const { ctx, W, H, s } = b; if (b.endT == null) { b.endT = performance.now(); SND.sfx(sim_over_win(b) || b.ticket.mode === 'boss' ? 'win' : 'lose'); } const t = performance.now() - b.endT; const win = sim_over_win(b) || (b.ticket.mode === 'boss');
+  if (!b.sim.over) return; const { ctx, W, H, s } = b; if (b.endT == null) { b.endT = performance.now(); SND.sfx(sim_over_win(b) || (b.ticket.mode === 'boss' || b.ticket.mode === 'raid') ? 'win' : 'lose'); } const t = performance.now() - b.endT; const win = sim_over_win(b) || ((b.ticket.mode === 'boss' || b.ticket.mode === 'raid'));
   const p = Math.min(1, t / 380), e = 1 - Math.pow(1 - p, 3); ctx.save();
   ctx.fillStyle = `rgba(20,12,30,${0.35 * e})`; ctx.fillRect(0, 0, W, H);
   if (win) { ctx.globalCompositeOperation = 'lighter'; ctx.translate(W / 2, H * 0.42); ctx.rotate(t / 2400); for (let i = 0; i < 14; i++) { ctx.rotate(Math.PI / 7); ctx.globalAlpha = 0.16 * e; ctx.fillStyle = '#FFE9A0'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(W, -22); ctx.lineTo(W, 22); ctx.fill(); } ctx.setTransform(b.dpr, 0, 0, b.dpr, 0, 0); ctx.globalCompositeOperation = 'source-over'; }
   const y = H * 0.42, sc = 0.4 + e * 0.6 + Math.sin(Math.min(1, t / 500) * Math.PI) * 0.12; ctx.globalAlpha = e; ctx.translate(W / 2, y); ctx.scale(sc, sc);
-  const txt = b.ticket.mode === 'boss' ? 'FINISH!' : win ? 'VICTORY!' : 'DEFEAT…'; const fs = Math.min(54, W / 6.4);
+  const txt = (b.ticket.mode === 'boss' || b.ticket.mode === 'raid') ? 'FINISH!' : win ? 'VICTORY!' : 'DEFEAT…'; const fs = Math.min(54, W / 6.4);
   const bw = W * 0.92, bh = fs * 1.5; ctx.beginPath(); ctx.moveTo(-bw / 2, -bh / 2); ctx.lineTo(bw / 2, -bh / 2); ctx.lineTo(bw / 2 - 16, 0); ctx.lineTo(bw / 2, bh / 2); ctx.lineTo(-bw / 2, bh / 2); ctx.lineTo(-bw / 2 + 16, 0); ctx.closePath();
   const rg = ctx.createLinearGradient(0, -bh / 2, 0, bh / 2); if (win) { rg.addColorStop(0, '#FF9DBE'); rg.addColorStop(1, '#E8507E'); } else { rg.addColorStop(0, '#8C93A8'); rg.addColorStop(1, '#5A6075'); } ctx.fillStyle = rg; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#4A3426'; ctx.stroke();
   ctx.font = `${fs}px Jua, Pretendard, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
